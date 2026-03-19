@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Продвинутая HTML страница</title>
+
+<style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        transition: 0.3s;
+    }
+
+    body.light {
+        background: #f4f4f4;
+        color: #000;
+    }
+
+    body.dark {
+        background: #121212;
+        color: #fff;
+    }
+
+    header {
+        background: linear-gradient(45deg, #333, #777);
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    nav {
+        background: #444;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav a {
+        color: white;
+        margin: 10px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: yellow;
+        transform: scale(1.1);
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    section {
+        background: white;
+        margin: 20px 0;
+        padding: 15px;
+        border-radius: 15px;
+        transition: 0.3s;
+    }
+
+    body.dark section {
+        background: #1e1e1e;
+    }
+
+    section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button {
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+
+    .theme-btn {
+        background: orange;
+    }
+
+    .top-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: red;
+        color: white;
+        display: none;
+    }
+
+    input, textarea {
+        padding: 10px;
+        margin: 5px 0;
+        width: 100%;
+    }
+
+</style>
+</head>
+
+<body class="light">
+
+<header>
+    <h1>🔥 Продвинутая HTML страница</h1>
+    <button class="theme-btn" onclick="toggleTheme()">Сменить тему</button>
+</header>
+
+<nav>
+    <a href="#text">Текст</a>
+    <a href="#form">Форма</a>
+</nav>
+
+<main>
+
+<section id="text">
+    <h2>Анимации</h2>
+    <p>Наведи на блок — он поднимется 😎</p>
+</section>
+
+<section id="form">
+    <h2>Форма</h2>
+    <form onsubmit="showMessage(event)">
+        <input type="text" placeholder="Имя" required>
+        <textarea placeholder="Сообщение"></textarea>
+        <button type="submit">Отправить</button>
+    </form>
+    <p id="msg"></p>
+</section>
+
+</main>
+
+<button class="top-btn" onclick="scrollToTop()">↑</button>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("light");
+}
+
+function showMessage(event) {
+    event.preventDefault();
+    document.getElementById("msg").innerText = "Форма отправлена!";
+}
+
+window.onscroll = function() {
+    let btn = document.querySelector(".top-btn");
+    if (window.scrollY > 200) {
+        btn.style.display = "block";
+    } else {
+        btn.style.display = "none";
+    }
+}
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
